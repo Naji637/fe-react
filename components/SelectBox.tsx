@@ -7,7 +7,7 @@ export interface DataProps {
 }
 
 interface SelectBoxProps {
-  label: string;
+  label?: string;
   onChange?: (value: string) => void;
   data: DataProps[];
   value: string;

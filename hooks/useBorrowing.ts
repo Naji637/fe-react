@@ -47,6 +47,7 @@ export interface Condition{
   condition:string
 }
 
+
 export interface BorrowingRequest {
   member_id:string
   books: BorrowingBookRequest[]
@@ -56,8 +57,17 @@ export interface BorrowingBookRequest{
   book_hub_id:string
 }
 
-export interface RequestUpdateReturnDate {
-  return_condition_id: string;
+// export interface RequestUpdateReturnDate {
+//   return_condition_id: string;
+// }
+//
+export interface ReturnBorrowing{
+  member_id: string
+  return_book_hubs :ReturnBookHub[]
+}
+export interface ReturnBookHub{
+  book_hub_id: string
+  return_condition_id:string
 }
 
 export interface ManageBorrowingBooks{
@@ -71,30 +81,28 @@ async function getBorrowingsByMembershipNumber(
   const res = await api.get<Borrowings | null>(`/borrowings/${membershipNumber}`);
   return res.data ?? null;
 }
-async function getBukuByBarcode(barcode: string): Promise<Book | null> {
-  const res = await api.get<Book | null>(`/books/search?q=${barcode}`);
+async function getBookByBarcode(barcode: string): Promise<ManageBorrowingBooks | null> {
+  const res = await api.get<ManageBorrowingBooks| null>(`/borrowings/search?barcode=${barcode}`);
   return res.data ?? null;
 }
 async function postBorrowing(payload: BorrowingRequest): Promise<void> {
   await api.post("/borrowings", payload);
 }
 async function updateReturnDate(
-  id: string,
-  payload: RequestUpdateReturnDate,
+  payload: ReturnBorrowing,
 ): Promise<void> {
-  await api.put(`/borrowings/return/${id}`, payload);
+  await api.put(`/borrowings`, payload);
 }
 
 export function useUpdateReturnDateMutation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: ({
-      id,
       payload,
     }: {
-      id: string;
-      payload: RequestUpdateReturnDate;
-    }) => updateReturnDate(id, payload),
+
+      payload: ReturnBorrowing;
+    }) => updateReturnDate( payload),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: BORROWINGS_KEY }),
   });
 }
@@ -107,12 +115,18 @@ export function useBorrowingsQuery(membershipNumber: string) {
   });
 }
 
-export function useBookHubQuery(barcode: string) {
-  return useQuery<Book | null>({
+// export function useBookHubQuery(barcode: string) {
+//   return useQuery<ManageBorrowingBooks | null>({
+//     queryKey: [...BORROWINGS_KEY, barcode],
+//     queryFn: () => getBookByBarcode(barcode),
+//
+//   });
+// }
+export function bookHubQuery(barcode: string) {
+  return {
     queryKey: [...BORROWINGS_KEY, barcode],
-    queryFn: () => getBukuByBarcode(barcode),
-    enabled: barcode.length === 4,
-  });
+    queryFn:()=>getBookByBarcode(barcode)
+ }
 }
 export function useCreateBorrowingMutation() {
   const queryClient = useQueryClient();

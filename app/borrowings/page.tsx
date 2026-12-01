@@ -8,7 +8,7 @@ import axios from "axios";
 import {
   Book,
   RequestUpdateReturnDate,
-  useBookHubQuery,
+
   useCreateBorrowingMutation,
   useBorrowingsQuery,
   useUpdateReturnDateMutation,
@@ -23,7 +23,7 @@ import ModalTglBalik from "@/components/ModalTglBalik";
 import ModalError from "@/components/ModalError";
 import { useGetKondisiByBarcode } from "@/hooks/useBook";
 import { useConditionsQuery } from "@/hooks/useCondition";
-import { log } from "console";
+
 import { ModalManage } from "@/components/ModalManage";
 
 export default function Page() {
@@ -34,8 +34,8 @@ export default function Page() {
   const [PinjamanId, setPinjamanId] = useState<string | null>(null);
   const { data, isLoading } = useBorrowingsQuery(membershipNumber);
   const [barcode, setBarcode] = useState<string>("");
-  const { data: dataBuku } = useBookHubQuery(barcode);
-  const createPinjaman = useCreateBorrowingMutation();
+  // const { data: dataBuku } = useBookHubQuery(barcode);
+  const createBorrowing = useCreateBorrowingMutation();
   const updateTglBalik = useUpdateReturnDateMutation();
   const [messageError, setMessageError] = useState<string | null>(null);
   const { data: dataKondisiByBarcode, isLoading: isLoadingKondisi } =
@@ -106,7 +106,7 @@ export default function Page() {
             <div className="flex items-end gap-4">
 
               <div className="text-xl font-medium ">
-                {dataBuku?.title !== undefined && <div>{dataBuku.title}</div>}
+                {/*{dataBuku?.title !== undefined && <div>{dataBuku.title}</div>}*/}
               </div>
             </div>
 
@@ -117,8 +117,18 @@ export default function Page() {
             >
               Manage
             </Button>
-            {isOpen && (<ModalManage
-                onClose={()=>setIsOpen(false)}
+            {isOpen && data!==undefined && data !== null && (<ModalManage
+              onClose={() => setIsOpen(false)}
+              initial={data.id}
+              isSubmiting={createBorrowing.isPending}
+              onSubmit={(payload) => {
+                createBorrowing.mutate(
+                  payload,
+                  {
+                    onSuccess:()=>setIsOpen(!isOpen)
+                  }
+                )
+              }}
             />)}
           </div>
           {messageError !== null && (

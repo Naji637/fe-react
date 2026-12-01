@@ -1,4 +1,4 @@
-import { BookHub, CreateBarcode} from "@/hooks/useBookHub";
+import {  CreateBarcode} from "@/hooks/useBookHub";
 import { useEffect, useState } from "react";
 import TextField from "./TextField";
 import SelectBox, { DataProps } from "./SelectBox";
