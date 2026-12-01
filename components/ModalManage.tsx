@@ -36,8 +36,6 @@ export function ModalManage({ onClose,onSubmitBorrowing,onSubmitReturn,isSubmiti
   const [scannedBooks, setScannedBooks] = useState<ManageBorrowingBooks[]>([])
   const queryClient = useQueryClient()
   const [messageError, setMessageError] = useState<string | null>(null)
-  const bookHubIds: BorrowingBookRequest[] = [];
-  const returnBookHubs: ReturnBookHub[] = [];
   // const [latestCondition, setLatestCondition] = useState("");
 
 
@@ -68,6 +66,7 @@ console.log("##########",scannedBooks)
     e.preventDefault();
     console.log("ssssssssss",selectType)
     if (selectType === "borrowing") {
+      const bookHubIds: BorrowingBookRequest[] = [];
       for (let i = 0; i < scannedBooks.length; i++) {
         const item: BorrowingBookRequest = {
           book_hub_id: scannedBooks[i].id,
@@ -79,6 +78,8 @@ console.log("##########",scannedBooks)
       books: bookHubIds,
     });
     } else {
+      const returnBookHubs: ReturnBookHub[] = [];
+
       for (let i = 0; i < scannedBooks.length; i++){
         const item: ReturnBookHub = {
           book_hub_id: scannedBooks[i].id,

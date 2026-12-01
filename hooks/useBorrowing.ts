@@ -97,12 +97,7 @@ async function updateReturnDate(
 export function useUpdateReturnDateMutation() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({
-      payload,
-    }: {
-
-      payload: ReturnBorrowing;
-    }) => updateReturnDate( payload),
+    mutationFn: (payload:ReturnBorrowing) => updateReturnDate(payload),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: BORROWINGS_KEY }),
   });
 }
