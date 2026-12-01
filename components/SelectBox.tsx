@@ -11,6 +11,7 @@ interface SelectBoxProps {
   onChange?: (value: string) => void;
   data: DataProps[];
   value: string;
+  disabled?: boolean
 }
 
 export default function SelectBox({
@@ -18,7 +19,8 @@ export default function SelectBox({
   onChange,
   data,
   value,
-}: SelectBoxProps) {
+  disabled
+  }: SelectBoxProps) {
   return (
     <label className="flex flex-col ">
       {label}
@@ -28,6 +30,7 @@ export default function SelectBox({
         onChange={(p) => {
           onChange?.(p.target.value);
         }}
+        disabled={disabled}
       >
         {data.map((item: DataProps) => (
           <option key={item.value} value={item.value}>

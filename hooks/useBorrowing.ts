@@ -73,7 +73,7 @@ export interface ReturnBookHub{
 export interface ManageBorrowingBooks{
   id:string
   title: string
-  condition:string
+  condition_id:string
 }
 async function getBorrowingsByMembershipNumber(
   membershipNumber: string,

@@ -7,13 +7,13 @@ import axios from "axios";
 
 import {
   Book,
-  RequestUpdateReturnDate,
 
   useCreateBorrowingMutation,
   useBorrowingsQuery,
   useUpdateReturnDateMutation,
   BookHub,
   Borrowing,
+  ReturnBorrowing,
 } from "@/hooks/useBorrowing";
 
 import React, { useEffect, useState } from "react";
@@ -29,14 +29,14 @@ import { ModalManage } from "@/components/ModalManage";
 export default function Page() {
   const [membershipNumber, setMembershipNumber] = useState<string>("");
   const [dataTglBalik, setDataTglBalik] = useState<
-    RequestUpdateReturnDate | null | undefined
+    ReturnBorrowing | null | undefined
   >(undefined);
   const [PinjamanId, setPinjamanId] = useState<string | null>(null);
   const { data, isLoading } = useBorrowingsQuery(membershipNumber);
   const [barcode, setBarcode] = useState<string>("");
   // const { data: dataBuku } = useBookHubQuery(barcode);
   const createBorrowing = useCreateBorrowingMutation();
-  const updateTglBalik = useUpdateReturnDateMutation();
+  const returnBorrowing = useUpdateReturnDateMutation();
   const [messageError, setMessageError] = useState<string | null>(null);
   const { data: dataKondisiByBarcode, isLoading: isLoadingKondisi } =
     useGetKondisiByBarcode(barcode);
@@ -121,12 +121,18 @@ export default function Page() {
               onClose={() => setIsOpen(false)}
               initial={data.id}
               isSubmiting={createBorrowing.isPending}
-              onSubmit={(payload) => {
+              onSubmitBorrowing={(payload) => {
                 createBorrowing.mutate(
                   payload,
                   {
                     onSuccess:()=>setIsOpen(!isOpen)
                   }
+                )
+              }}
+              onSubmitReturn={(payload) => {
+                returnBorrowing.mutate(
+                  payload,
+                  {onSuccess:()=>setIsOpen(!isOpen)}
                 )
               }}
             />)}

@@ -10,14 +10,12 @@ import { Conditions, useConditionsQuery } from "@/hooks/useCondition";
 import { log } from "node:console";
 import { useQueryClient } from "@tanstack/react-query";
 
-
-
-
 interface ModalManageProps{
   initial: string
   onClose:()=>void;
   isSubmiting:boolean;
-  onSubmit:(payload:BorrowingRequest | ReturnBorrowing )=>void
+  onSubmitBorrowing: (payload: BorrowingRequest) => void
+  onSubmitReturn:(payload: ReturnBorrowing)=>void
 }
 
 function convertToDataSelect(data: Conditions[]): DataProps[] {
@@ -29,7 +27,7 @@ function convertToDataSelect(data: Conditions[]): DataProps[] {
 }
 
 
-export function ModalManage({ onClose,onSubmit,isSubmiting,initial}: ModalManageProps) {
+export function ModalManage({ onClose,onSubmitBorrowing,onSubmitReturn,isSubmiting,initial}: ModalManageProps) {
   const [selectType, setSelectType] = useState("borrowing")
   const data = [{ label: "borrowing", value: "borrowing" }, { label: "return", value: "return" }]
   const [barcode, setBarcode] = useState<string>("");
@@ -40,33 +38,17 @@ export function ModalManage({ onClose,onSubmit,isSubmiting,initial}: ModalManage
   const [messageError, setMessageError] = useState<string | null>(null)
   const bookHubIds: BorrowingBookRequest[] = [];
   const returnBookHubs: ReturnBookHub[] = [];
-  const [latestCondition, setLatestCondition] = useState("");
+  // const [latestCondition, setLatestCondition] = useState("");
 
-console.log("llllll",latestCondition)
-  for (let i = 0; i < scannedBooks.length; i++) {
-    const item: BorrowingBookRequest = {
-      book_hub_id: scannedBooks[i].id,
-    };
 
-    bookHubIds.push(item);
-  }
-  for (let j = 0; j < scannedBooks.length; j++){
-    const item: ReturnBookHub = {
-      book_hub_id: scannedBooks[j].id,
-      return_condition_id:latestCondition
 
-    }
-    returnBookHubs.push(item)
-  }
-
+  // console.log("llllll", latestCondition)
+  // console.log("########",scannedBooks)
 
   async function handleBarcodeChange(value: string) {
-
     setBarcode(value)
     if (value.length !== 9) return
-
     const dataTableBorrowing=await queryClient.fetchQuery(bookHubQuery(value))
-
     if (dataTableBorrowing !== null && dataTableBorrowing !== undefined) {
       if (scannedBooks.some((book)=>book.title === dataTableBorrowing.title)) {
         setMessageError("Buku yang dipinjam sama")
@@ -78,29 +60,37 @@ console.log("llllll",latestCondition)
       } else {
         setMessageError("Buku tidak ditemukan")
       }
+  }
+console.log("##########",scannedBooks)
 
-}
-
-  useEffect(() => {
-    (function setInitialKondisiAkhir() {
-      setLatestCondition(() => String(dataCondition?.[0].id));
-    })();
-    // setInitialKondisiAkhir();
-  }, [dataCondition]);
 
   function handleSubmit(e: React.SubmitEvent) {
     e.preventDefault();
-    if(selectType==="borrowing"){ onSubmit({
+    console.log("ssssssssss",selectType)
+    if (selectType === "borrowing") {
+      for (let i = 0; i < scannedBooks.length; i++) {
+        const item: BorrowingBookRequest = {
+          book_hub_id: scannedBooks[i].id,
+        };
+        bookHubIds.push(item);
+      }
+      onSubmitBorrowing({
       member_id: initial,
       books: bookHubIds,
-
     });
     } else {
-      onSubmit({
+      for (let i = 0; i < scannedBooks.length; i++){
+        const item: ReturnBookHub = {
+          book_hub_id: scannedBooks[i].id,
+          return_condition_id:scannedBooks[i].condition_id,
+        }
+        returnBookHubs.push(item)
+      }
+      console.log("@@@@@@@@",returnBookHubs)
+      onSubmitReturn({
         member_id: initial,
-        return_book_hubs:returnBookHubs,
-
-      });
+        return_book_hubs:returnBookHubs
+      })
     }
 
   }
@@ -114,8 +104,10 @@ console.log("llllll",latestCondition)
         <div className="bg-white p-5 rounded-[8px] min-w-1/2 ">
           <button onClick={() => onClose()}>X</button>
           <div className="gap-7 px-8 py-5">
-            <SelectBox data={data} value={selectType} label="Manage" onChange={(value) => setSelectType(value)} />
-            {selectType === "borrowing" && (
+            <SelectBox data={data} value={selectType} label="Manage" onChange={(value) => {
+              setSelectType(value)
+              setScannedBooks([])
+            }} />
               <form onSubmit={handleSubmit}>
                 <div className="flex flex-col  my-7">
                   <TextField
@@ -124,71 +116,44 @@ console.log("llllll",latestCondition)
                     onChange={(value) => {
                       handleBarcodeChange(value as string)
                     }}
-
                   />
                   {messageError && (
                     <p className="text-red-800 mt-2 text-xs">{messageError}</p>
                   )}
                 </div>
                 <div className="flex flex-col mb-8 h-37.5 w-full" >
-
                   <Table<ManageBorrowingBooks>
-
                     data={scannedBooks}
                     keyFor={(m) => String(m.id)}
                     column={[
                       { header: "No", content: (_, i) => i + 1 },
                       { header: "Title", content: (c, _) => c.title },
-                      { header: "Condition", content: (c, _) => c.condition }
+                      {
+                        header: "Condition", content: (c, _) => (
+                    <div className="flex flex-col gap-7 " >
+                    <SelectBox
+                      value={c.condition_id}
+                              onChange={(value) => {
+                                setScannedBooks((prev) =>
+                                  prev.map((item) => {
+                                    if (item.id===c.id) {
+                                      return {
+                                        ...item,condition_id:value
+                                      }
+                                    }
+                                    return item
+                                  })
+                                )
+                      }}
+                      data={convertToDataSelect(dataCondition!)}
+                      disabled={selectType==="borrowing"}
+                    />
+                      </div>) }
                     ]}
                   />
                 </div>
                 <div className="flex  justify-end bottom-0"><Button type="submit" variant="primary"  disabled={isSubmiting}>{isSubmiting ? "Borrowing..." : "Borrow"}</Button></div>
               </form>
-            )}
-            {selectType === "return" && (
-              <form onSubmit={handleSubmit}>
-                <div className="flex flex-col  my-7">
-                  <TextField
-                    label="Barcode"
-                    value={barcode}
-                    onChange={(value) => {
-                   handleBarcodeChange(value as string)
-                }}
-                  />
-                  {messageError && (
-                    <p className="text-red-800 mt-2 text-xs">{messageError}</p>
-                  )}
-                </div>
-                <div className="flex flex-col mb-8 h-37.5 w-full">
-                  <Table<ManageBorrowingBooks>
-                    data={scannedBooks}
-                    keyFor={(m) => String(m.id)}
-                    column={[
-                      { header: "No", content: (_, i) => i + 1 },
-                      { header: "Title", content: (c, _) => c.title },
-                      {header: "Condition", content: (c, _) => (
-                          <div className="flex flex-col gap-7 " >
-                        <SelectBox
-                          value={latestCondition}
-                          onChange={(value) => {
-                            setLatestCondition(value);
-                          }}
-                          data={convertToDataSelect(dataCondition!)}
-
-                        />
-                          </div>)
-                      }
-                    ]}
-                  />
-                </div>
-                <div className="flex justify-end">
-                  <Button type="submit" disabled={isSubmiting} variant="warning">
-                    {isSubmiting ? "Returning..." : "Return"}
-                  </Button>
-                </div>
-              </form>
-            )}
           </div>
         </div>
       </div>
