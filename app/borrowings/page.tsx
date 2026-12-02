@@ -82,34 +82,7 @@ export default function Page() {
               {data?.name !== undefined && <div>{data.name}</div>}
             </div>
           </div>
-
-          {dataTglBalik !== undefined && (
-            <ModalTglBalik
-              initial={dataTglBalik}
-              isSubmiting={updateTglBalik.isPending}
-              onClose={() => setDataTglBalik(undefined)}
-              onSubmit={(payload) => {
-                {
-                  updateTglBalik.mutate(
-                    {
-                      id:String(PinjamanId),
-                      payload,
-                    },
-                    { onSuccess: () => setDataTglBalik(undefined) },
-                  );
-                }
-              }}
-            />
-          )}
-
           <div className="flex items-end gap-20">
-            <div className="flex items-end gap-4">
-
-              <div className="text-xl font-medium ">
-                {/*{dataBuku?.title !== undefined && <div>{dataBuku.title}</div>}*/}
-              </div>
-            </div>
-
             <Button
               onClick={()=>setIsOpen(!isOpen)}
               type="submit"
@@ -120,7 +93,7 @@ export default function Page() {
             {isOpen && data!==undefined && data !== null && (<ModalManage
               onClose={() => setIsOpen(false)}
               initial={data.id}
-              isSubmiting={createBorrowing.isPending}
+              isSubmitting={createBorrowing.isPending}
               onSubmitBorrowing={(payload) => {
                 createBorrowing.mutate(
                   payload,

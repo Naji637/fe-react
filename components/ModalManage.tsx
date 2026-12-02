@@ -13,7 +13,7 @@ import { useQueryClient } from "@tanstack/react-query";
 interface ModalManageProps{
   initial: string
   onClose:()=>void;
-  isSubmiting:boolean;
+  isSubmitting:boolean;
   onSubmitBorrowing: (payload: BorrowingRequest) => void
   onSubmitReturn:(payload: ReturnBorrowing)=>void
 }
@@ -27,7 +27,7 @@ function convertToDataSelect(data: Conditions[]): DataProps[] {
 }
 
 
-export function ModalManage({ onClose,onSubmitBorrowing,onSubmitReturn,isSubmiting,initial}: ModalManageProps) {
+export function ModalManage({ onClose,onSubmitBorrowing,onSubmitReturn,isSubmitting,initial}: ModalManageProps) {
   const [selectType, setSelectType] = useState("borrowing")
   const data = [{ label: "borrowing", value: "borrowing" }, { label: "return", value: "return" }]
   const [barcode, setBarcode] = useState<string>("");
@@ -153,7 +153,7 @@ console.log("##########",scannedBooks)
                     ]}
                   />
                 </div>
-                <div className="flex  justify-end bottom-0"><Button type="submit" variant="primary"  disabled={isSubmiting}>{isSubmiting ? "Borrowing..." : "Borrow"}</Button></div>
+                <div className="flex  justify-end bottom-0"><Button type="submit" variant="primary"  disabled={isSubmitting}>{isSubmitting ? "Borrowing..." : "Borrow"}</Button></div>
               </form>
           </div>
         </div>

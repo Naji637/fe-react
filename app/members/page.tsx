@@ -37,7 +37,7 @@ export default function Page() {
           </Button>
           {dataMember !== undefined && (
             <Modal
-              isSubmiting={createMutation.isPending || updateMutation.isPending}
+              isSubmitting={createMutation.isPending || updateMutation.isPending}
               initial={dataMember}
               onClose={() => setDataMember(undefined)}
               onSubmit={(payload) => {

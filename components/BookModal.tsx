@@ -8,7 +8,7 @@ import SelectBox, { DataProps } from "./SelectBox";
 interface BookModalProps {
   initial: Books | null | undefined;
   onClose: () => void;
-  isSubmiting: boolean;
+  isSubmitting: boolean;
   onSubmit: (payload: BookRequest) => void;
 }
 
@@ -21,7 +21,7 @@ function convertToDataSelect(data: Categories[]): DataProps[] {
 }
 
 export default function BookModal({
-  isSubmiting,
+  isSubmitting,
   initial,
   onClose,
   onSubmit,
@@ -77,10 +77,10 @@ export default function BookModal({
                 <div className="flex justify-end">
                   <Button
                     type="submit"
-                    disabled={isSubmiting}
+                    disabled={isSubmitting}
                     variant="primary"
                   >
-                    {isSubmiting ? "Saving..." : "Save"}
+                    {isSubmitting ? "Saving..." : "Save"}
                   </Button>
                 </div>
               </form>

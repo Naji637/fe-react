@@ -32,6 +32,11 @@ const navItems = [
     label: "Borrowings",
     icon: IconPeminjaman,
   },
+  {
+    href: "/officers",
+    label: "Officers",
+    icon:IconAnggota
+  }
 ];
 
 export default function SideBar() {

@@ -10,7 +10,7 @@ import SelectBox, { DataProps } from "./SelectBox";
 interface ModalProps {
   initial: Members | null;
   onClose: () => void;
-  isSubmiting: boolean;
+  isSubmitting: boolean;
   onSubmit: (payload: MemberRequest) => void;
 }
 
@@ -25,7 +25,7 @@ function convertToDataSelect(data: MemberClassifications[]): DataProps[] {
 export default function Modal({
   onClose,
   initial,
-  isSubmiting,
+  isSubmitting,
   onSubmit,
 }: ModalProps) {
   const [nama, setNama] = useState(initial ? initial.name : "");
@@ -77,8 +77,8 @@ export default function Modal({
                 label="Member Classification"
               />
               <div className="flex justify-end">
-                <Button type="submit" disabled={isSubmiting} variant="primary">
-                  {isSubmiting ? "Menyimpan..." : "Simpan"}
+                <Button type="submit" disabled={isSubmitting} variant="primary">
+                  {isSubmitting ? "Menyimpan..." : "Simpan"}
                 </Button>
               </div>
             </form>

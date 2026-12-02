@@ -11,7 +11,7 @@ import { Shelves, useShelvesQuery } from "@/hooks/useShelf";
 interface ModalBarcodeProps {
   bookId :string
   onClose: () => void;
-  isSubmiting: boolean;
+  isSubmitting: boolean;
   onSubmit: (payload: CreateBarcode) => void;
 }
 
@@ -31,7 +31,7 @@ function convertToDataSelectForShelves(data: Shelves[]): DataProps[] {
 }
 
 export default function ModalBarcode({
-  isSubmiting,
+  isSubmitting,
   onClose,
   onSubmit,bookId
 }: ModalBarcodeProps) {
@@ -106,10 +106,10 @@ export default function ModalBarcode({
                 <div className="flex justify-end">
                   <Button
                     type="submit"
-                    disabled={isSubmiting}
+                    disabled={isSubmitting}
                     variant="primary"
                   >
-                    {isSubmiting ? "Saving..." : "Save"}
+                    {isSubmitting ? "Saving..." : "Save"}
                   </Button>
                 </div>
               </form>

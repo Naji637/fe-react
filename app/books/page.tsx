@@ -67,7 +67,7 @@ export default function Page() {
       {bookData !== undefined && (
         <BookModal
           initial={bookData}
-          isSubmiting={createMutation.isPending || updateMutation.isPending}
+          isSubmitting={createMutation.isPending || updateMutation.isPending}
           onClose={() => setBookData(undefined)}
           onSubmit={(payload) => {
             if (bookData) {
@@ -86,7 +86,7 @@ export default function Page() {
       {bookIdBarcode !== undefined && (
         <ModalBarcode
           bookId={String(bookIdBarcode)}
-          isSubmiting={createBarcode.isPending}
+          isSubmitting={createBarcode.isPending}
           onClose={() => setBookIdBarcode(undefined)}
           onSubmit={(payload) => {
             {
