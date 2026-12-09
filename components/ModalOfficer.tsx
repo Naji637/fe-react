@@ -4,21 +4,25 @@ import { RequestCreateOfficer, RequestUpdateOfficerName, RequestUpdateOfficerPas
 import TextField from "./TextField"
 import Button from "./Button"
 import { useState } from "react"
+import PasswordField from "./PasswordField"
 
 interface ModalOfficerProps{
   onClose: () => void
   isSubmitting: boolean
   onSubmitCreateOfficer: (payload: RequestCreateOfficer) => void
-  onSubmitUpdateName?: (payload: RequestUpdateOfficerName) => void
-  onSubmitUpdatePass?: (payload: RequestUpdateOfficerPassword) => void
+  onSubmitUpdateName: (payload: RequestUpdateOfficerName) => void
+  onSubmitUpdatePass: (payload: RequestUpdateOfficerPassword) => void
   triggerCreateOfficer: null | undefined
-  triggerUpdateOfficer: ResponseOfficer | undefined
+  triggerUpdateName: ResponseOfficer | undefined
+  triggerUpdatePass:ResponseOfficer|undefined
 }
 
-export default function ModalOfficer({ isSubmitting, onClose, onSubmitCreateOfficer, onSubmitUpdateName, onSubmitUpdatePass, triggerCreateOfficer,triggerUpdateOfficer }: ModalOfficerProps) {
-  const [name, setName] = useState(triggerUpdateOfficer ? triggerUpdateOfficer.name : "")
-  const [username, setUsername] = useState(triggerUpdateOfficer ? triggerUpdateOfficer.username : "")
-  const [password, setPassword]=useState("")
+export default function ModalOfficer({ isSubmitting, onClose, onSubmitCreateOfficer, onSubmitUpdateName, onSubmitUpdatePass, triggerCreateOfficer,triggerUpdateName,triggerUpdatePass }: ModalOfficerProps) {
+  const [name, setName] = useState(triggerUpdateName ? triggerUpdateName.name : "")
+  const [username, setUsername] = useState(triggerUpdateName ? triggerUpdateName.username : "")
+  const [password, setPassword] = useState("")
+  const [newPassword, setNewPassword] = useState("")
+  const [confirmPassword,setConfirmPassword]=useState("")
   function handleSubmit(e: React.SubmitEvent) {
     e.preventDefault()
     if (triggerCreateOfficer !== undefined) {
@@ -27,7 +31,22 @@ export default function ModalOfficer({ isSubmitting, onClose, onSubmitCreateOffi
         username: username,
         password: password
       })
-    }
+    } else if (triggerUpdateName !== undefined) {
+      onSubmitUpdateName({
+        name: name,
+        username:username
+      })
+    } else {
+      if (newPassword === confirmPassword) {
+        onSubmitUpdatePass({
+          old_password: password,
+          new_password:newPassword
+        })
+      } else {
+        alert("Password tidak sama!")
+      }
+      }
+
 
   }
   return (
@@ -63,76 +82,78 @@ export default function ModalOfficer({ isSubmitting, onClose, onSubmitCreateOffi
           </div>
         </div>
       </div>)}
-      {/*<div className="p-5">
+
+      {triggerUpdateName !== undefined && (
+        <div className="p-5">
+          <div className="fixed top-0 left-0 w-screen h-screen flex justify-center items-center bg-black/40 ">
+            <div className="bg-white p-5 rounded-[8px] min-w-75 ">
+              <button onClick={() => onClose()}>X</button>
+              <div className="gap-7 px-8 py-5">
+                <form className="flex flex-col gap-7 " onSubmit={handleSubmit}>
+                  <TextField
+                    value={name}
+                    onChange={(value) => setName(value as string)}
+                    label="Name"
+                  />
+                  <TextField
+                    value={username}
+                    onChange={(value) => setUsername(value as string)}
+                    label="Username"
+                  />
+
+                  <div className="flex justify-end">
+                    <Button type="submit" disabled={isSubmitting} variant="primary">
+                      {isSubmitting ? "Saving..." : "Save"}
+                    </Button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {triggerUpdatePass!==undefined &&(<div className="p-5">
         <div className="fixed top-0 left-0 w-screen h-screen flex justify-center items-center bg-black/40 ">
           <div className="bg-white p-5 rounded-[8px] min-w-75 ">
             <button onClick={() => onClose()}>X</button>
             <div className="gap-7 px-8 py-5">
               <form className="flex flex-col gap-7 " onSubmit={handleSubmit}>
-                <TextField
-                  value={nama}
-                  onChange={(value) => setNama(value as string)}
-                  label="Nama"
+                <PasswordField
+                  value={password}
+                  onChange={(value) => setPassword(value as string)}
+                  label="Old Password"
+                  required={true}
+                  placeHolder="Old Password"
+
                 />
-                <TextField
-                  value={alumni}
-                  onChange={(value) => setAlumni(value as boolean)}
-                  label="Alumni"
-                  type="checkbox"
+
+                <PasswordField
+                  value={newPassword}
+                  onChange={(value) => setNewPassword(value as string)}
+                  label="New Password"
+                  required={true}
+                  placeHolder="New Password"
+
                 />
-                <SelectBox
-                  value={memberClassificationId}
-                  onChange={(value) => {
-                    setMemberClassificationId(value);
-                  }}
-                  data={convertToDataSelect(data!)}
-                  label="Member Classification"
+                <PasswordField
+                  value={confirmPassword}
+                  onChange={(value) => setConfirmPassword(value as string)}
+                  label="Confirm New Password"
+                  required={true}
+                  placeHolder="Confirm New Password"
                 />
                 <div className="flex justify-end">
-                  <Button type="submit" disabled={isSubmiting} variant="primary">
-                    {isSubmiting ? "Menyimpan..." : "Simpan"}
+                  <Button type="submit" disabled={isSubmitting} variant="primary">
+                    {isSubmitting ? "Saving..." : "Save"}
                   </Button>
                 </div>
               </form>
             </div>
           </div>
         </div>
-      </div>*/}
-      {/*<div className="p-5">
-        <div className="fixed top-0 left-0 w-screen h-screen flex justify-center items-center bg-black/40 ">
-          <div className="bg-white p-5 rounded-[8px] min-w-75 ">
-            <button onClick={() => onClose()}>X</button>
-            <div className="gap-7 px-8 py-5">
-              <form className="flex flex-col gap-7 " onSubmit={handleSubmit}>
-                <TextField
-                  value={nama}
-                  onChange={(value) => setNama(value as string)}
-                  label="Nama"
-                />
-                <TextField
-                  value={alumni}
-                  onChange={(value) => setAlumni(value as boolean)}
-                  label="Alumni"
-                  type="checkbox"
-                />
-                <SelectBox
-                  value={memberClassificationId}
-                  onChange={(value) => {
-                    setMemberClassificationId(value);
-                  }}
-                  data={convertToDataSelect(data!)}
-                  label="Member Classification"
-                />
-                <div className="flex justify-end">
-                  <Button type="submit" disabled={isSubmiting} variant="primary">
-                    {isSubmiting ? "Menyimpan..." : "Simpan"}
-                  </Button>
-                </div>
-              </form>
-            </div>
-          </div>
-        </div>
-      </div>*/}
+      </div>)}
+
     </div>
     )
 }

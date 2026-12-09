@@ -37,7 +37,12 @@ async function deleteOfficer(id: string):Promise<void>{
 async function postOfficer(payload: RequestCreateOfficer): Promise<void>{
   await api.post("/officers",payload)
 }
-
+async function updateName(payload: RequestUpdateOfficerName, id: string): Promise<void>{
+  await api.put(`/officers/${id}`,payload)
+}
+async function updatePassword(payload: RequestUpdateOfficerPassword, id: string): Promise<void>{
+  await api.put(`/officers/password/${id}`,payload)
+}
 export function useOfficersQuery() {
   return useQuery<ResponseOfficer[]>({
     queryKey: OFFICER_KEY,
@@ -57,6 +62,20 @@ export function useCreateOfficerMutation() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (payload: RequestCreateOfficer) => postOfficer(payload),
+    onSuccess:()=>queryClient.invalidateQueries({queryKey:OFFICER_KEY})
+  })
+}
+export function useUpdateNameMutation() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ payload, id }: { payload: RequestUpdateOfficerName, id: string }) => updateName(payload, id),
+    onSuccess:()=>queryClient.invalidateQueries({queryKey:OFFICER_KEY})
+  })
+}
+export function useUpdatePassMutation() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ payload, id }: { payload: RequestUpdateOfficerPassword, id: string }) => updatePassword(payload, id),
     onSuccess:()=>queryClient.invalidateQueries({queryKey:OFFICER_KEY})
   })
 }

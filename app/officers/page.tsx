@@ -1,6 +1,6 @@
 "use client"
 
-import { useCreateOfficerMutation, useDeleteOfficerMutation, useOfficersQuery } from "@/hooks/useOfficer"
+import { useCreateOfficerMutation, useDeleteOfficerMutation, useOfficersQuery, useUpdateNameMutation, useUpdatePassMutation } from "@/hooks/useOfficer"
 import { ResponseOfficer } from "@/hooks/useOfficer"
 import Table from "@/components/Table"
 import Button from "@/components/Button"
@@ -9,8 +9,11 @@ import ModalOfficer from "@/components/ModalOfficer"
 
 export default function Page() {
   const [triggerCreateOfficer,setTriggerCreateOfficer]=useState<null|undefined>(undefined)
-  const [triggerUpdateOfficer, setTriggerUpdateOfficer] = useState<ResponseOfficer | undefined>(undefined)
-  const createOfficer=useCreateOfficerMutation()
+  const [triggerUpdateName, setTriggerUpdateName] = useState<ResponseOfficer | undefined>(undefined)
+   const [triggerUpdatePass, setTriggerUpdatePass] = useState<ResponseOfficer | undefined>(undefined)
+  const createOfficer = useCreateOfficerMutation()
+  const updateName = useUpdateNameMutation()
+  const updatePass=useUpdatePassMutation()
   const { data, isLoading } = useOfficersQuery()
   const deleteOficer = useDeleteOfficerMutation()
   return (<div className="flex flex-col">
@@ -23,17 +26,36 @@ export default function Page() {
         <Button onClick={() => setTriggerCreateOfficer(null)} variant="primary">
           + Add Officer
         </Button>
-        {(triggerCreateOfficer !== undefined || triggerUpdateOfficer!==undefined) && (
+        {(triggerCreateOfficer !== undefined || triggerUpdateName!==undefined || triggerUpdatePass!==undefined) && (
           <ModalOfficer
             triggerCreateOfficer={triggerCreateOfficer}
-            triggerUpdateOfficer={triggerUpdateOfficer}
-            isSubmitting={createOfficer.isPending}
-            onClose={() => { setTriggerCreateOfficer(undefined); setTriggerUpdateOfficer(undefined); }}
+            triggerUpdateName={triggerUpdateName}
+            triggerUpdatePass={triggerUpdatePass}
+            isSubmitting={createOfficer.isPending||updateName.isPending||updatePass.isPending}
+            onClose={() => { setTriggerCreateOfficer(undefined); setTriggerUpdateName(undefined); }}
             onSubmitCreateOfficer={(payload) => {
               createOfficer.mutate(
                 payload,
                 {
                   onSuccess: () => setTriggerCreateOfficer(undefined)
+                }
+              )
+            }}
+            onSubmitUpdateName={(payload) => {
+              updateName.mutate(
+                {
+                  payload,
+                 id:triggerUpdateName!.id
+                },{onSuccess:()=>setTriggerUpdateName(undefined)}
+              )
+            }}
+            onSubmitUpdatePass={(payload) => {
+              updatePass.mutate(
+                {
+                  payload,
+                  id:triggerUpdatePass!.id
+                }, {
+                  onSuccess:()=>setTriggerUpdatePass(undefined)
                 }
               )
             }}
@@ -67,10 +89,10 @@ export default function Page() {
             header: "Aksi",
             content: (c) => (
               <div className="flex gap-3">
-                <Button onClick={() => setTriggerUpdateOfficer(c)} variant="secondary">
+                <Button onClick={() => setTriggerUpdateName(c)} variant="secondary">
                   Edit Nama
                 </Button>
-                <Button onClick={() => { }} variant="secondary">
+                <Button onClick={() => setTriggerUpdatePass(c)} variant="secondary">
                   Edit Password
                 </Button>
                 <Button
