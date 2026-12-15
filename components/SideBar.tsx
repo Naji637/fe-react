@@ -8,6 +8,7 @@ import {
   IconPeminjaman,
   IconChevronsLeft,
   IconChevronsRight,
+  IconLogout,
 } from "@/components/Icon";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -36,6 +37,11 @@ const navItems = [
     href: "/officers",
     label: "Officers",
     icon:IconAnggota
+  },
+  {
+    href: "/login",
+    label: "Login",
+    icon:IconLogout
   }
 ];
 

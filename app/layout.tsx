@@ -3,6 +3,7 @@ import { Geist_Mono, Plus_Jakarta_Sans, Inter } from "next/font/google";
 import "./globals.css";
 import SideBar from "@/components/SideBar";
 import LibraryProvider from "@/components/LibraryProvider";
+import AppShell from "@/components/AppShell";
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -34,11 +35,7 @@ export default function RootLayout({
     >
       <body className="min-h-full overflow-x-hidden text-text bg-bg">
         <LibraryProvider>
-          <div className="flex min-h-screen flex-row">
-            <SideBar />
-
-            <div className="min-w-0 flex-1 p-4 bg-bg"> {children}</div>
-          </div>
+          <AppShell >{ children}</AppShell>
         </LibraryProvider>
       </body>
     </html>

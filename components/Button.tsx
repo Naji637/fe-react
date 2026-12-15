@@ -1,3 +1,4 @@
+import { RequestLogin } from "@/hooks/useAuth";
 import React, { ReactNode } from "react";
 
 interface badgeButtonProps {
@@ -6,6 +7,7 @@ interface badgeButtonProps {
   onClick?: () => void;
   type?: "button" | "submit" | "reset";
   disabled?: boolean;
+  classname?:string
 }
 type badgeVariant = "primary" | "secondary" | "warning";
 const variantClasses: Record<badgeVariant, string> = {
@@ -14,13 +16,14 @@ const variantClasses: Record<badgeVariant, string> = {
   warning: "bg-red-50 text-red-800 py-2 px-4 rounded-xl",
 };
 
-export default function Button({ variant, children, onClick, type, disabled }: badgeButtonProps) {
+export default function Button({ variant, children, onClick, type, disabled,classname }: badgeButtonProps) {
   return (
     <button
-      className={` rounded-2xl p-2 inline-flex  font-medium ${variantClasses[variant]}`}
+      className={` rounded-2xl p-2 inline-flex  font-medium ${variantClasses[variant]} ${classname}`}
       onClick={onClick}
       type={type}
       disabled={disabled}
+
     >
       {children}
     </button>

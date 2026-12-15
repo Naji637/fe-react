@@ -5,4 +5,18 @@ export const api = axios.create({
   headers: {
     "Content-Type": "application/json",
   },
+  withCredentials:true
 });
+
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const status = axios.isAxiosError(error) ? error.response?.status : undefined;
+    const isLoginRequest = error?.config?.url?.includes("/login")
+
+    if (status === 401 && !isLoginRequest && window.location.pathname!=="/login") {
+      window.location.replace("/login")
+    }
+    return Promise.reject(error)
+  }
+)
