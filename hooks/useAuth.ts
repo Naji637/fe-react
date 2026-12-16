@@ -8,8 +8,12 @@ export interface RequestLogin{
   password:string
 }
 
+
 async function login(payload:RequestLogin):Promise<void> {
   await api.post("/auth/login",payload)
+}
+async function logout(): Promise<void>{
+  await api.post("/auth/logout")
 }
 
 export function useLoginMutation() {
@@ -18,4 +22,12 @@ export function useLoginMutation() {
     mutationFn: (payload: RequestLogin) => login(payload),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ME_KEY }),
   });
+}
+
+export function useLogoutMutation() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: () => logout(),
+    onSuccess:()=>queryClient.invalidateQueries({queryKey:ME_KEY})
+  })
 }

@@ -35,7 +35,7 @@ export default function RootLayout({
     >
       <body className="min-h-full overflow-x-hidden text-text bg-bg">
         <LibraryProvider>
-          <AppShell >{ children}</AppShell>
+          <AppShell>{ children}</AppShell>
         </LibraryProvider>
       </body>
     </html>

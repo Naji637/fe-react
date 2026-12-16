@@ -4,7 +4,6 @@ import { Books, useBooksQuery } from "@/hooks/useBook";
 import {CreateBarcode } from "@/hooks/useBookHub";
 import { useCategoriesQuery, useGetCategoryById } from "@/hooks/useCategory";
 import Button from "./Button";
-import { log } from "node:console";
 
 interface BookCardProps {
   book: Books;
@@ -29,7 +28,7 @@ export default function BookCard({
             {book.title}
           </div>
           <div
-            className={`px-2.5 py-0.5 text-xs font-semibold rounded-full ${
+            className={`px-2.5 py-0.5 text-xs font-semibolda rounded-full ${
               book.stock > 0
                 ? "bg-green-100 text-green-800"
                 : "bg-red-100 text-red-800"
