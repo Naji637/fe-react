@@ -59,12 +59,10 @@ export function ModalManage({ onClose,onSubmitBorrowing,onSubmitReturn,isSubmitt
         setMessageError("Buku tidak ditemukan")
       }
   }
-console.log("##########",scannedBooks)
 
 
   function handleSubmit(e: React.SubmitEvent) {
     e.preventDefault();
-    console.log("ssssssssss",selectType)
     if (selectType === "borrowing") {
       const bookHubIds: BorrowingBookRequest[] = [];
       for (let i = 0; i < scannedBooks.length; i++) {
@@ -87,7 +85,6 @@ console.log("##########",scannedBooks)
         }
         returnBookHubs.push(item)
       }
-      console.log("@@@@@@@@",returnBookHubs)
       onSubmitReturn({
         member_id: initial,
         return_book_hubs:returnBookHubs
@@ -153,7 +150,7 @@ console.log("##########",scannedBooks)
                     ]}
                   />
                 </div>
-                <div className="flex  justify-end bottom-0"><Button type="submit" variant="primary"  disabled={isSubmitting}>{isSubmitting ? "Borrowing..." : "Borrow"}</Button></div>
+                <div className="flex  justify-end bottom-0"><Button type="submit" variant="primary"  disabled={isSubmitting}>{isSubmitting ? "Submitting..." : "Submit"}</Button></div>
               </form>
           </div>
         </div>

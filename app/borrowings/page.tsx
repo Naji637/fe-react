@@ -11,14 +11,12 @@ import {
   useCreateBorrowingMutation,
   useBorrowingsQuery,
   useUpdateReturnDateMutation,
-  BookHub,
   Borrowing,
   ReturnBorrowing,
 } from "@/hooks/useBorrowing";
 
 import React, { useEffect, useState } from "react";
 import { showDate } from "../helper/dateIndo";
-import ModalTglBalik from "@/components/ModalTglBalik";
 
 import ModalError from "@/components/ModalError";
 import { useGetKondisiByBarcode } from "@/hooks/useBook";
@@ -28,10 +26,6 @@ import { ModalManage } from "@/components/ModalManage";
 
 export default function Page() {
   const [membershipNumber, setMembershipNumber] = useState<string>("");
-  const [dataTglBalik, setDataTglBalik] = useState<
-    ReturnBorrowing | null | undefined
-  >(undefined);
-  const [PinjamanId, setPinjamanId] = useState<string | null>(null);
   const { data, isLoading } = useBorrowingsQuery(membershipNumber);
   const [barcode, setBarcode] = useState<string>("");
   // const { data: dataBuku } = useBookHubQuery(barcode);
@@ -98,14 +92,21 @@ export default function Page() {
                 createBorrowing.mutate(
                   payload,
                   {
-                    onSuccess:()=>setIsOpen(!isOpen)
+                    onSuccess: () => setIsOpen(!isOpen),
+                    onError: (error) => {
+                      if (axios.isAxiosError(error)) {
+                        alert(error.response?.data?.error)
+                      }
+                    }
                   }
                 )
               }}
               onSubmitReturn={(payload) => {
                 returnBorrowing.mutate(
                   payload,
-                  {onSuccess:()=>setIsOpen(!isOpen)}
+                  {
+                    onSuccess: () => setIsOpen(!isOpen),
+                  }
                 )
               }}
             />)}

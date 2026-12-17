@@ -91,7 +91,8 @@ async function postBorrowing(payload: BorrowingRequest): Promise<void> {
 async function updateReturnDate(
   payload: ReturnBorrowing,
 ): Promise<void> {
-  await api.put(`/borrowings`, payload);
+  const res = await api.put(`/borrowings`, payload);
+  alert(res.data.warning)
 }
 
 export function useUpdateReturnDateMutation() {
